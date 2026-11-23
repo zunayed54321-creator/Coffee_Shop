@@ -10,35 +10,35 @@ export function HeroSection({onOpenReservation}: HeroSectionProps) {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
 
   return (
-    <header className="relative w-full overflow-hidden bg-[#181512]">
-      {/* Full-bleed dark espresso extraction background */}
+    <header className="relative w-full">
+      {/* Fixed full-width dark espresso extraction background */}
       {!heroImgFailed ? (
         <img
           src={HERO_IMAGE_SRC}
           alt="Fresh double espresso pouring with golden crema into a dark charcoal ceramic cup"
           referrerPolicy="no-referrer"
           onError={() => setHeroImgFailed(true)}
-          className="absolute inset-0 h-full w-full object-cover object-center scale-[1.01]"
+          className="pointer-events-none fixed top-0 left-0 z-0 h-[640px] w-full object-cover object-center sm:h-[680px] md:h-[720px]"
         />
       ) : (
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#231D18] via-[#171310] to-[#0E0B09]"
+          className="pointer-events-none fixed top-0 left-0 z-0 h-[640px] w-full bg-gradient-to-b from-[#231D18] via-[#171310] to-[#0E0B09] sm:h-[680px] md:h-[720px]"
           aria-hidden="true"
         />
       )}
 
       {/* Measured dark espresso overlay for high contrast across all viewport sizes */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/48 to-black/68"
+        className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-black/60 via-black/48 to-black/68"
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.58)_100%)]"
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.58)_100%)]"
         aria-hidden="true"
       />
 
-      {/* Hero foreground content */}
-      <div className="relative z-10 mx-auto flex min-h-[540px] max-w-[1040px] flex-col items-center px-6 pt-7 pb-24 sm:min-h-[600px] sm:pt-9 sm:pb-28 md:min-h-[650px] md:pb-32">
+      {/* Hero foreground content (scrolls upward over the fixed background image) */}
+      <div className="relative z-[5] mx-auto flex min-h-[540px] max-w-[1040px] flex-col items-center px-6 pt-7 pb-24 sm:min-h-[600px] sm:pt-9 sm:pb-28 md:min-h-[650px] md:pb-32">
         {/* Top centered navigation */}
         <nav
           aria-label="Primary navigation"
@@ -88,7 +88,7 @@ export function HeroSection({onOpenReservation}: HeroSectionProps) {
       </div>
 
       {/* Organic torn-paper / brush-stroke white bottom edge */}
-      <TornPaperDivider className="absolute inset-x-0 bottom-0 z-20 -mb-[1px]" />
+      <TornPaperDivider className="absolute inset-x-0 bottom-0 z-[9] -mb-[1px]" />
     </header>
   );
 }

@@ -33,6 +33,7 @@ export interface GalleryPhoto {
 }
 
 export const HERO_IMAGE_SRC = '/src/assets/images/hero_espresso_pour_1795438116888.jpg';
+export const ABOUT_BG_IMAGE_SRC = '/src/assets/images/about_roastery_moody_1795443041599.jpg';
 
 export const LEFT_HIGHLIGHTS: HighlightItem[] = [
   {

@@ -15,17 +15,19 @@ export default function App() {
     <div className="min-h-screen bg-white text-[#1A1A1A]">
       <HeroSection onOpenReservation={() => setIsReservationOpen(true)} />
 
-      <main>
-        <MenuHighlights onSelectCategory={setActiveMenuCategory} />
-        <PhotoGallery />
-        <MenuSection
-          activeCategory={activeMenuCategory}
-          onCategoryChange={setActiveMenuCategory}
-          onOpenReservation={() => setIsReservationOpen(true)}
-        />
-      </main>
+      <div className="relative z-10 bg-white">
+        <main>
+          <MenuHighlights onSelectCategory={setActiveMenuCategory} />
+          <PhotoGallery />
+          <MenuSection
+            activeCategory={activeMenuCategory}
+            onCategoryChange={setActiveMenuCategory}
+            onOpenReservation={() => setIsReservationOpen(true)}
+          />
+        </main>
 
-      <AboutFooter onOpenReservation={() => setIsReservationOpen(true)} />
+        <AboutFooter onOpenReservation={() => setIsReservationOpen(true)} />
+      </div>
 
       <ReservationModal
         isOpen={isReservationOpen}
