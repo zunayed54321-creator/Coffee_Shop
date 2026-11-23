@@ -1,4 +1,8 @@
+import {useEffect, useState} from 'react';
+import {ChevronDown, ChevronUp} from 'lucide-react';
 import {MENU_CATEGORIES, MENU_ITEMS, type MenuCategory} from '../data/cafeData';
+
+const INITIAL_VISIBLE_COUNT = 8;
 
 interface MenuSectionProps {
   activeCategory: MenuCategory;
@@ -11,10 +15,22 @@ export function MenuSection({
   onCategoryChange,
   onOpenReservation,
 }: MenuSectionProps) {
+  const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    setShowAll(false);
+  }, [activeCategory]);
+
   const filteredItems =
     activeCategory === 'All'
       ? MENU_ITEMS
       : MENU_ITEMS.filter((item) => item.category === activeCategory);
+
+  const hasMoreItems = filteredItems.length > INITIAL_VISIBLE_COUNT;
+  const visibleItems = showAll
+    ? filteredItems
+    : filteredItems.slice(0, INITIAL_VISIBLE_COUNT);
+  const remainingCount = filteredItems.length - INITIAL_VISIBLE_COUNT;
 
   return (
     <section id="menu" className="scroll-mt-8 bg-white pt-16 pb-20 sm:pt-20 sm:pb-24 md:pt-22">
@@ -64,7 +80,7 @@ export function MenuSection({
 
         {/* Two-column editorial menu ledger */}
         <div className="mt-10 grid grid-cols-1 gap-x-14 gap-y-0 md:grid-cols-2">
-          {filteredItems.map((item) => (
+          {visibleItems.map((item) => (
             <article
               key={item.id}
               className="flex items-start justify-between gap-6 border-b border-[#EAE4DC] py-5 transition-colors duration-150 hover:bg-[#FAF7F3]/70 sm:px-2"
@@ -96,6 +112,30 @@ export function MenuSection({
             </article>
           ))}
         </div>
+
+        {/* In-page View All / Show Less toggle */}
+        {hasMoreItems && (
+          <div className="mt-10 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setShowAll((prev) => !prev)}
+              aria-expanded={showAll}
+              className="inline-flex cursor-pointer items-center gap-2 whitespace-nowrap shrink-0 rounded-[4px] border border-[#9E7B56] bg-white px-8 py-3 font-sans text-[11.5px] font-semibold tracking-[0.18em] text-[#1A1A1A] uppercase transition-colors duration-150 hover:bg-[#FAF7F3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9E7B56]"
+            >
+              {showAll ? (
+                <>
+                  <span>Show Less</span>
+                  <ChevronUp className="h-4 w-4 text-[#9E7B56]" strokeWidth={1.8} />
+                </>
+              ) : (
+                <>
+                  <span>View All ({remainingCount} More)</span>
+                  <ChevronDown className="h-4 w-4 text-[#9E7B56]" strokeWidth={1.8} />
+                </>
+              )}
+            </button>
+          </div>
+        )}
 
         {/* Quiet menu footer prompt */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#EAE4DC] pt-8 text-center sm:flex-row sm:text-left">
