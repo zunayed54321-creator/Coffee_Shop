@@ -1,0 +1,6 @@
+{
+  "name": "THE Mornings & Mugs CAFE",
+  "description": "Where Every Sip Feels Like Home. Artisanal specialty coffee, freshly baked morning pastries, and cozy table reservations at THE Mornings & Mugs CAFE.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
