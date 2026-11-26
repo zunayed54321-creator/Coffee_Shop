@@ -1,9 +1,23 @@
+import {useId} from 'react';
+
 /**
  * Realistic, layered vector illustration of the signature white takeaway coffee cup
  * with a sculpted snap-on white lid, ribbed kraft-paper sleeve, subtle embossed cup shading,
  * centered "THE Mornings & Mugs CAFE" emblem, and soft studio contact shadow.
  */
 export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:w-[235px]'}: {className?: string}) {
+  const uid = useId().replace(/:/g, '');
+  const ids = {
+    groundShadow: `cupGroundShadow-${uid}`,
+    bodyGrad: `cupBodyGrad-${uid}`,
+    lidTopGrad: `lidTopGrad-${uid}`,
+    lidRimGrad: `lidRimGrad-${uid}`,
+    kraftSleeveGrad: `kraftSleeveGrad-${uid}`,
+    castShadowGrad: `castShadowGrad-${uid}`,
+    kraftSleeveClip: `kraftSleeveClip-${uid}`,
+    upperCupClip: `upperCupClip-${uid}`,
+  };
+
   const ribPositions = Array.from({length: 25}, (_, index) => 56 + index * 5.33);
 
   return (
@@ -17,14 +31,14 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
     >
       <defs>
         {/* Studio ground shadow */}
-        <radialGradient id="cupGroundShadow" cx="50%" cy="50%" r="50%">
+        <radialGradient id={ids.groundShadow} cx="50%" cy="50%" r="50%">
           <stop offset="0%" stopColor="#1A1A1A" stopOpacity="0.28" />
           <stop offset="52%" stopColor="#1A1A1A" stopOpacity="0.12" />
           <stop offset="100%" stopColor="#1A1A1A" stopOpacity="0" />
         </radialGradient>
 
         {/* Cylindrical white cup shading */}
-        <linearGradient id="cupBodyGrad" x1="48" y1="0" x2="192" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={ids.bodyGrad} x1="48" y1="0" x2="192" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#D6D3CE" />
           <stop offset="16%" stopColor="#F2F0EC" />
           <stop offset="36%" stopColor="#FFFFFF" />
@@ -34,7 +48,7 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         </linearGradient>
 
         {/* Sculpted white lid top shading */}
-        <linearGradient id="lidTopGrad" x1="40" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={ids.lidTopGrad} x1="40" y1="0" x2="200" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#DAD7D2" />
           <stop offset="22%" stopColor="#F7F6F4" />
           <stop offset="45%" stopColor="#FFFFFF" />
@@ -43,7 +57,7 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         </linearGradient>
 
         {/* Lid rim band shading */}
-        <linearGradient id="lidRimGrad" x1="34" y1="0" x2="206" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={ids.lidRimGrad} x1="34" y1="0" x2="206" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#C8C4BE" />
           <stop offset="18%" stopColor="#EFECE8" />
           <stop offset="42%" stopColor="#FFFFFF" />
@@ -52,7 +66,7 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         </linearGradient>
 
         {/* Ribbed kraft-paper sleeve cylindrical gradient */}
-        <linearGradient id="kraftSleeveGrad" x1="46" y1="0" x2="194" y2="0" gradientUnits="userSpaceOnUse">
+        <linearGradient id={ids.kraftSleeveGrad} x1="46" y1="0" x2="194" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#946D46" />
           <stop offset="15%" stopColor="#B88E63" />
           <stop offset="38%" stopColor="#D4AE83" />
@@ -62,34 +76,34 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         </linearGradient>
 
         {/* Subtle underside cast shadow under lid and sleeve */}
-        <linearGradient id="castShadowGrad" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={ids.castShadowGrad} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#1A1A1A" stopOpacity="0.18" />
           <stop offset="100%" stopColor="#1A1A1A" stopOpacity="0" />
         </linearGradient>
 
         {/* Clip path for ribbed kraft sleeve */}
-        <clipPath id="kraftSleeveClip">
+        <clipPath id={ids.kraftSleeveClip}>
           <path d="M51 124C92 132.5 148 132.5 189 124L181.5 232C146 240.5 94 240.5 58.5 232L51 124Z" />
         </clipPath>
 
         {/* Clip path for upper cup embossed coffee motifs */}
-        <clipPath id="upperCupClip">
+        <clipPath id={ids.upperCupClip}>
           <path d="M46 66L53 130C94 138 146 138 187 130L194 66H46Z" />
         </clipPath>
       </defs>
 
       {/* Soft contact shadow on pure white surface */}
-      <ellipse cx="120" cy="316" rx="74" ry="13" fill="url(#cupGroundShadow)" />
+      <ellipse cx="120" cy="316" rx="74" ry="13" fill={`url(#${ids.groundShadow})`} />
       <ellipse cx="120" cy="314" rx="54" ry="6.5" fill="#1A1A1A" fillOpacity="0.12" />
 
       {/* Main white paper cup body */}
       <path
         d="M46.5 67L66.2 303C66.8 309.5 90.5 315 120 315C149.5 315 173.2 309.5 173.8 303L193.5 67H46.5Z"
-        fill="url(#cupBodyGrad)"
+        fill={`url(#${ids.bodyGrad})`}
       />
 
       {/* Subtle embossed white-on-white coffee pattern on upper cup */}
-      <g clipPath="url(#upperCupClip)" opacity="0.18">
+      <g clipPath={`url(#${ids.upperCupClip})`} opacity="0.18">
         <circle cx="84" cy="96" r="14" stroke="#B5AFA6" strokeWidth="1.2" />
         <circle cx="154" cy="98" r="13" stroke="#B5AFA6" strokeWidth="1.2" />
         <path
@@ -104,13 +118,13 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
       {/* Soft shadow cast by lid lip onto upper cup */}
       <path
         d="M46.5 67H193.5L192.2 81C150 86.5 90 86.5 47.8 81L46.5 67Z"
-        fill="url(#castShadowGrad)"
+        fill={`url(#${ids.castShadowGrad})`}
       />
 
       {/* Soft shadow cast by kraft sleeve onto lower white cup */}
       <path
         d="M58.5 231C94 239.5 146 239.5 181.5 231L180.4 244.5C145 252.5 95 252.5 59.6 244.5L58.5 231Z"
-        fill="url(#castShadowGrad)"
+        fill={`url(#${ids.castShadowGrad})`}
       />
 
       {/* Lower cup base subtle rim highlight */}
@@ -170,11 +184,11 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         {/* Sleeve base surface */}
         <path
           d="M51 124C92 132.5 148 132.5 189 124L181.5 232C146 240.5 94 240.5 58.5 232L51 124Z"
-          fill="url(#kraftSleeveGrad)"
+          fill={`url(#${ids.kraftSleeveGrad})`}
         />
 
         {/* Corrugated vertical kraft ribs */}
-        <g clipPath="url(#kraftSleeveClip)">
+        <g clipPath={`url(#${ids.kraftSleeveClip})`}>
           {ribPositions.map((xPos, i) => {
             const taper = (xPos - 120) * 0.9;
             return (
@@ -307,7 +321,7 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         {/* Lid upper crown */}
         <path
           d="M52 38C52 33 82.4 29 120 29C157.6 29 188 33 188 38L192 50C192 55.5 159.8 59.5 120 59.5C80.2 59.5 48 55.5 48 50L52 38Z"
-          fill="url(#lidTopGrad)"
+          fill={`url(#${ids.lidTopGrad})`}
         />
         {/* Lid top plateau & subtle recessed inner oval */}
         <ellipse cx="120" cy="36.5" rx="67.5" ry="7.8" fill="#F3F1EE" stroke="#DFDCD7" strokeWidth="1" />
@@ -320,7 +334,7 @@ export function TakeawayCupIllustration({className = 'w-[205px] sm:w-[225px] md:
         {/* Wide snap-on outer lid skirt/rim */}
         <path
           d="M41.5 52.5C41.5 48 76.6 44.5 120 44.5C163.4 44.5 198.5 48 198.5 52.5V65.5C198.5 71 163.4 75 120 75C76.6 75 41.5 71 41.5 65.5V52.5Z"
-          fill="url(#lidRimGrad)"
+          fill={`url(#${ids.lidRimGrad})`}
         />
         {/* Crisp top highlight ridge of snap-on rim */}
         <path

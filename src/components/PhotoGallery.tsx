@@ -73,38 +73,38 @@ export function PhotoGallery() {
   const activePhoto = activeIndex !== null ? GALLERY_PHOTOS[activeIndex] : null;
 
   return (
-    <section aria-label="Cafe atmosphere gallery" className="bg-white py-4 sm:py-6">
+    <section aria-label="Cafe atmosphere gallery" className="bg-white pt-4 pb-14 sm:pt-6 sm:pb-20">
       <div className="mx-auto max-w-[1040px] px-6">
-        {/* 3-column asymmetric photo grid matching reference proportions */}
-        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-12 md:gap-4">
-          {/* Left Column: Tall Latte Art & Plants */}
-          <div className="md:col-span-5">
+        {/* Responsive Photo Grid: 2x2 on mobile, 3-column asymmetric on desktop */}
+        <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 md:gap-4">
+          {/* Mobile Row 1 / Desktop Col 1: Latte Art & Plants */}
+          <div className="col-span-2 md:col-span-1">
             <GalleryFrame
               photo={leftPhoto}
-              className="h-[360px] sm:h-[440px] md:h-[510px]"
+              className="h-[220px] sm:h-[270px] md:h-[440px]"
               onClick={() => setActiveIndex(0)}
             />
           </div>
 
-          {/* Middle Column: Tall Coffee Bean Scoop */}
-          <div className="md:col-span-4">
+          {/* Mobile Row 2 Left / Desktop Col 2: Coffee Bean Scoop */}
+          <div className="col-span-1">
             <GalleryFrame
               photo={middlePhoto}
-              className="h-[360px] sm:h-[440px] md:h-[510px]"
+              className="h-[300px] sm:h-[380px] md:h-[440px]"
               onClick={() => setActiveIndex(1)}
             />
           </div>
 
-          {/* Right Column: Two Stacked Cafe Interior Shots */}
-          <div className="flex flex-col gap-3.5 md:col-span-3 md:h-[510px] md:gap-4">
+          {/* Mobile Row 2 Right / Desktop Col 3: Stacked 3rd & 4th Photos */}
+          <div className="col-span-1 flex h-[300px] flex-col gap-3.5 sm:h-[380px] md:h-[440px] md:gap-4">
             <GalleryFrame
               photo={rightTopPhoto}
-              className="h-[240px] sm:h-[270px] md:h-0 md:flex-1"
+              className="h-0 flex-1"
               onClick={() => setActiveIndex(2)}
             />
             <GalleryFrame
               photo={rightBottomPhoto}
-              className="h-[240px] sm:h-[270px] md:h-0 md:flex-1"
+              className="h-0 flex-1"
               onClick={() => setActiveIndex(3)}
             />
           </div>
